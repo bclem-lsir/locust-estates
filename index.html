@@ -148,6 +148,9 @@ td.price{font-weight:600;color:var(--navy);white-space:nowrap}
 .spec h2{margin-top:14px}
 .spec .meta{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dk);margin:16px 0 0}
 .spec p{color:var(--muted)}
+.spec .facts{display:flex;flex-wrap:wrap;gap:0;margin:22px 0 6px;border-top:1px solid #d9d6cd;border-bottom:1px solid #d9d6cd}
+.spec .facts span{flex:1 1 25%;min-width:110px;padding:14px 12px 12px 0;font:600 9px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.spec .facts b{display:block;font:400 22px/1.1 var(--serif);letter-spacing:0;text-transform:none;color:var(--navy);margin-bottom:4px}
 .spec ul{padding-left:18px;color:var(--muted);margin:0 0 28px}
 .spec li{margin:4px 0}
 
@@ -353,7 +356,7 @@ footer .brandline i{color:var(--gold)}
       <div class="eyebrow">Pricing &amp; Availability</div>
       <h2>Available Homesites</h2>
       <div class="rule"></div>
-      <p>Homesites currently offered through Jon Mand &amp; Associates. Contact us for pricing and to schedule a private visit.</p>
+      <p>Homesites currently offered through Jon Mand &amp; Associates. Contact us to learn more or to schedule a private visit.</p>
     </div>
     <div class="table-wrap reveal">
       <table>
@@ -373,6 +376,7 @@ footer .brandline i{color:var(--gold)}
       <h2>5 Banta Boulevard</h2>
       <div class="rule left"></div>
       <p class="meta">By Haus Luxury Builders &nbsp;·&nbsp; Lot 5 &nbsp;·&nbsp; 1.207 Acres</p>
+      <p class="facts"><span><b>$3,395,000</b>Offered at</span><span><b>5</b>Bedrooms</span><span><b>5 / 1</b>Full / Half Baths</span><span><b>6,790</b>Sq. Ft.</span></p>
       <p>A remarkable expression of timeless architecture and craftsmanship. Natural stone, brick, copper accents and exquisite tilework compose a commanding yet refined exterior with dramatic rooflines and masonry arches.</p>
       <ul>
         <li>Vaulted great room with fireplace and oversized folding glass doors</li>
@@ -557,16 +561,16 @@ const SPEC_PROGRESS = [
 const LOT_PHOTOS = ["3","4","5","6","7","8","9","23"];
 /* ========================================================== */
 
-// Built-in fallback (used if the sheet is blank or unreachable). Per Abby/Luke, Nov 20, 2026.
+// Built-in fallback (used if the sheet is blank or unreachable). Availability per Abby/Luke 11/20/2026; prices and addresses per Brokerage Engine 12/9/2026.
 const DEFAULT_LOTS = [
-  {lot:"3", street:"Banta Boulevard", acres:"1.990", price:"", status:"Available", notes:"Nearly two acres"},
-  {lot:"4", street:"Banta Boulevard", acres:"1.686", price:"", status:"Available", notes:"Existing stream and historic spring house"},
-  {lot:"5", street:"Banta Boulevard", acres:"1.207", price:"", status:"Spec Home", notes:"New construction by Haus Luxury Builders"},
-  {lot:"6", street:"Banta Boulevard", acres:"2.643", price:"", status:"Available", notes:"Largest Phase I homesite, with existing pond"},
-  {lot:"7", street:"Banta Boulevard", acres:"1.291", price:"", status:"Available", notes:""},
-  {lot:"8", street:"Banta Boulevard", acres:"1.352", price:"", status:"Available", notes:""},
-  {lot:"9", street:"Banta Boulevard", acres:"1.288", price:"", status:"Available", notes:""},
-  {lot:"23", street:"Kensington Court", acres:"1.025", price:"", status:"Available", notes:""}
+  {lot:"3", street:"3 Banta Boulevard", acres:"1.990", price:"465000", status:"Available", notes:"Nearly two acres"},
+  {lot:"4", street:"4 Banta Boulevard", acres:"1.686", price:"399000", status:"Available", notes:"Existing stream and historic spring house"},
+  {lot:"5", street:"5 Banta Boulevard", acres:"1.207", price:"3395000", status:"Spec Home", notes:"New construction by Haus Luxury Builders"},
+  {lot:"6", street:"6 Banta Boulevard", acres:"2.643", price:"399000", status:"Available", notes:"Largest Phase I homesite, with existing pond"},
+  {lot:"7", street:"7 Banta Boulevard", acres:"1.291", price:"438000", status:"Available", notes:""},
+  {lot:"8", street:"8 Banta Boulevard", acres:"1.352", price:"438000", status:"Available", notes:""},
+  {lot:"9", street:"9 Banta Boulevard", acres:"1.288", price:"438000", status:"Available", notes:""},
+  {lot:"23", street:"23 Kensington Court", acres:"1.025", price:"399000", status:"Available", notes:""}
 ];
 
 const $ = (s,el=document)=>el.querySelector(s);
@@ -605,14 +609,14 @@ function renderTable(lots){
       <td>${esc(l.street)}${l.notes?`<span class="note">${esc(l.notes)}</span>`:""}</td>
       <td>${esc(l.acres)}</td><td class="price">${sc==="sold"?"&mdash;":money(l.price)}</td>
       <td><span class="pill ${sc}">${esc(l.status)}</span></td></tr>`;}).join("");
-  const lotList=lots.filter(l=>LOT_PHOTOS.includes(String(l.lot))).map(l=>({src:`images/lots/lot-${l.lot}.jpg`,cap:`Lot ${l.lot} · ${l.street} · ${l.acres} acres${statusClass(l.status)==="spec"?" (spec home)":" (approximate boundary)"}`}));
+  const lotList=lots.filter(l=>LOT_PHOTOS.includes(String(l.lot))).map(l=>({src:`images/lots/lot-${l.lot}.jpg`,cap:`${l.street} · Lot ${l.lot} · ${l.acres} acres${statusClass(l.status)==="spec"?" (spec home)":" (approximate boundary)"}`}));
   document.querySelectorAll("[data-lot-photo]").forEach(b=>b.addEventListener("click",()=>openLightbox(lotList, lotList.findIndex(x=>x.src.endsWith(`lot-${b.dataset.lotPhoto}.jpg`)))));
   const avail=lots.filter(l=>statusClass(l.status)==="available").length;
   document.querySelectorAll("[data-count-available]").forEach(el=>el.textContent=avail);
   const sel=$("#f-int");
   lots.filter(l=>statusClass(l.status)!=="sold").forEach(l=>{
     const o=document.createElement("option");
-    o.textContent = statusClass(l.status)==="spec" ? `Lot ${l.lot} – Spec home` : `Lot ${l.lot} – ${l.acres} acres`;
+    o.textContent = statusClass(l.status)==="spec" ? `${l.street} – Spec home` : `${l.street} – ${l.acres} acres`;
     o.value=o.textContent; sel.appendChild(o);});
   ["Scheduling a private visit","General information"].forEach(t=>{const o=document.createElement("option");o.textContent=o.value=t;sel.appendChild(o);});
 }
@@ -635,9 +639,9 @@ async function loadMap(lots){
     shapes.forEach(s=>{s.classList.remove("lot-private","lot-future"); s.classList.add("lot-"+sc);});
     el.style.cursor="pointer"; el.setAttribute("tabindex","0"); el.setAttribute("role","button");
     el.setAttribute("aria-label",`Lot ${l.lot}, ${l.acres} acres, ${l.status}`);
-    const show=e=>{tip.innerHTML=`<b>Lot ${esc(l.lot)}</b>${esc(l.acres)} acres &middot; ${esc(l.status)}`;tip.style.opacity=1;
+    const show=e=>{tip.innerHTML=`<b>${esc(l.street||('Lot '+l.lot))}</b>Lot ${esc(l.lot)} &middot; ${esc(l.acres)} acres${statusClass(l.status)!=='sold'&&l.price?' &middot; '+money(l.price):''} &middot; ${esc(l.status)}`;tip.style.opacity=1;
       const x=(e.clientX||el.getBoundingClientRect().left)+14, y=(e.clientY||el.getBoundingClientRect().top)+14;
-      tip.style.left=Math.min(x,innerWidth-200)+"px"; tip.style.top=y+"px";};
+      tip.style.left=Math.min(x,innerWidth-300)+"px"; tip.style.top=y+"px";};
     el.addEventListener("mousemove",show); el.addEventListener("focus",show);
     el.addEventListener("mouseleave",()=>tip.style.opacity=0); el.addEventListener("blur",()=>tip.style.opacity=0);
     const go=()=>{const row=$("#row-lot-"+CSS.escape(l.lot)); if(!row) return; row.scrollIntoView({behavior:"smooth",block:"center"});
