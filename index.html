@@ -115,13 +115,24 @@ footer .logo-jma{width:170px}footer .logo-lsir{width:210px}
 .map-tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;padding:10px 14px;font:500 13px/1.4 var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .15s;z-index:60}
 .map-tip b{font-family:var(--serif);font-weight:400;font-size:17px;display:block}
 /* status fills applied to the lot map's lot-N shapes */
-.lot-available{fill:#C29B40 !important;cursor:pointer}
-.lot-spec{fill:#6d8fb5 !important;cursor:pointer}
-.lot-sold,.lot-pending{fill:#9AA1AB !important;cursor:pointer}
-.lot-private{fill:#e9e4d3 !important}
-.lot-future{fill:#d3d0c4 !important}
-#map [id^="marker-"],#map [id^="Tree"],#map [id^="Trree"],#map [id="Text"],#map text{pointer-events:none}
-.lot-available:hover,.lot-spec:hover,.lot-sold:hover,.lot-pending:hover{filter:brightness(1.12)}
+.map-frame{padding:0;background:#e6e1d4;overflow:hidden}
+#lots path{fill:transparent;stroke:rgba(255,255,255,.9);stroke-width:3;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .2s,fill .2s}
+#lots .lot-available{fill:#C29B40;fill-opacity:.5;stroke:#fff6dc}
+#lots .lot-spec{fill:#3f6f9f;fill-opacity:.5}
+#lots .lot-sold,#lots .lot-pending{fill:#2d3a4a;fill-opacity:.18}
+#lots .lot-future{fill:#fff;fill-opacity:.08}
+#lots .lot-outlot{fill:#fff;fill-opacity:0;stroke-dasharray:10 8}
+#lots path:hover,#lots path:focus,#lots path.hl{fill-opacity:.72;outline:none}
+#lots .lot-future:hover,#lots .lot-future:focus,#lots .lot-outlot:hover{fill-opacity:.25}
+#map-labels{pointer-events:none}
+#map-labels text{text-anchor:middle;paint-order:stroke;stroke:rgba(247,244,236,.85);stroke-width:6px;stroke-linejoin:round;fill:#0c2a1c}
+#map-labels .num{font:400 40px/1 var(--serif)}
+#map-labels .sub{font:600 17px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+#map-labels .lbl.on-avail text{fill:#002349}
+#map-labels .poi .sub{font-style:italic;text-transform:none;letter-spacing:.02em;font:italic 400 24px var(--serif)}
+#map-labels .name{font:italic 400 22px var(--serif);letter-spacing:0;text-transform:none}
+#map-labels .poi .sub{font-size:20px}
+@media(max-width:700px){#map-labels .sub,#map-labels .name{display:none}#map-labels .num{font-size:52px}#map-labels text{stroke-width:8px}}
 
 /* Homesites */
 .table-wrap{overflow-x:auto;border:1px solid var(--line)}
@@ -340,7 +351,7 @@ footer .brandline i{color:var(--gold)}
   <div class="wrap spec-grid">
     <div class="photo reveal"><img src="images/spec/rendering-01.jpg" alt="Rendering of the vaulted great room at 5 Banta Boulevard" onerror="this.remove()"><span class="badge">Architectural rendering</span></div>
     <div class="reveal">
-      <div class="eyebrow">New Construction</div>
+      <div class="eyebrow">The Erika &nbsp;·&nbsp; New Construction</div>
       <h2>5 Banta Boulevard</h2>
       <div class="rule left"></div>
       <p class="meta">By Haus Luxury Builders &nbsp;·&nbsp; Lot 5 &nbsp;·&nbsp; 1.207 Acres</p>
@@ -372,15 +383,14 @@ footer .brandline i{color:var(--gold)}
       <div class="eyebrow">The Plan</div>
       <h2>Site Map</h2>
       <div class="rule"></div>
-      <p style="color:rgba(255,255,255,.8)">Thirty-two homesites across two phases, along Banta Boulevard and Kensington Court. Select a highlighted homesite for details.</p>
+      <p style="color:rgba(255,255,255,.8)">Thirty-two homesites along Banta Boulevard and Kensington Court, set among mature woods and ponds. Select any homesite for details; highlighted homesites are offered through Jon Mand &amp; Associates.</p>
     </div>
     <div class="map-frame reveal" id="map"></div>
     <div class="legend">
       <span><i style="background:#C29B40"></i>Available</span>
-      <span><i style="background:#6d8fb5"></i>Spec Home</span>
-      <span><i style="background:#9AA1AB"></i>Pending / Sold</span>
-      <span><i style="background:#e9e4d3"></i>Private Homesite</span>
-      <span><i style="background:#d3d0c4"></i>Future Phase</span>
+      <span><i style="background:#5b84ae"></i>Spec Home</span>
+      <span><i style="background:#6f7681"></i>Sold</span>
+      <span><i style="background:transparent"></i>Not Yet Released</span>
     </div>
   </div>
 </section>
@@ -571,10 +581,20 @@ const LOT_PHOTOS = ["3","4","5","6","7","8","9","23"];
 /* ========================================================== */
 
 // Built-in fallback (used if the sheet is blank or unreachable). Availability per Abby/Luke 11/20/2026; prices and addresses per Brokerage Engine 12/9/2026.
+// Every parcel on the site map (from the developer's map, Dec 2026). Lots listed in DEFAULT_LOTS (or the sheet) override these.
+const MAP_INFO = {
+  "1":{status:"Not Yet Released"}, "2":{status:"Sold",name:"Penelope"}, "5":{name:"The Erika"}, "6":{name:"Jacobean Tudor"},
+  "10":{status:"Sold"}, "11":{status:"Sold"}, "12":{status:"Sold",name:"Ch\u00e2teau de Lumi\u00e8re"}, "13":{status:"Sold"},
+  "14":{status:"Not Yet Released"}, "15":{status:"Not Yet Released"}, "16":{status:"Not Yet Released"}, "17":{status:"Not Yet Released"},
+  "18":{status:"Not Yet Released"}, "19":{status:"Not Yet Released"}, "20":{status:"Not Yet Released"}, "21":{status:"Not Yet Released"}, "22":{status:"Not Yet Released"},
+  "24":{status:"Sold"}, "25":{status:"Sold"}, "26":{status:"Sold"}, "27":{status:"Sold"}, "28":{status:"Sold",name:"Locust"},
+  "29":{status:"Sold"}, "30":{status:"Sold"}, "31":{status:"Sold",name:"Airedale"}, "32":{status:"Sold"},
+  "outlot":{status:"Outlot"}
+};
 const DEFAULT_LOTS = [
   {lot:"3", street:"3 Banta Boulevard", acres:"1.990", price:"465000", status:"Available", notes:"Nearly two acres"},
   {lot:"4", street:"4 Banta Boulevard", acres:"1.686", price:"399000", status:"Available", notes:"Existing stream and historic spring house"},
-  {lot:"5", street:"5 Banta Boulevard", acres:"1.207", price:"3395000", status:"Spec Home", notes:"New construction by Haus Luxury Builders"},
+  {lot:"5", street:"5 Banta Boulevard", acres:"1.207", price:"3395000", status:"Spec Home", notes:"The Erika, new construction by Haus Luxury Builders"},
   {lot:"6", street:"6 Banta Boulevard", acres:"2.643", price:"399000", status:"Available", notes:"Largest Phase I homesite, with existing pond"},
   {lot:"7", street:"7 Banta Boulevard", acres:"1.291", price:"438000", status:"Available", notes:""},
   {lot:"8", street:"8 Banta Boulevard", acres:"1.352", price:"438000", status:"Available", notes:""},
@@ -633,29 +653,43 @@ function renderTable(lots){
 async function loadMap(lots){
   const box=$("#map");
   try{
-    const res=await fetch("images/lot-map.svg"); if(!res.ok) throw 0;
+    const res=await fetch("images/site-map.svg"); if(!res.ok) throw 0;
     box.innerHTML=await res.text();
   }catch(e){
     box.innerHTML=`<div class="map-ph"><b>Interactive lot map coming soon</b><span>In the meantime, the recorded plats are available under Building Information.</span></div>`;
     return;
   }
-  const tip=$("#tip");
-  box.querySelectorAll('[id^="lot-"]').forEach(el=>{const n=+el.id.slice(4); el.classList.add(n>=14&&n<=22?"lot-future":"lot-private");});
-  lots.forEach(l=>{
-    const el=box.querySelector(`#lot-${CSS.escape(l.lot)}, [id="lot-${l.lot}"]`); if(!el) return;
-    const sc=statusClass(l.status);
-    const shapes = el.matches("g") ? el.querySelectorAll("path,polygon,rect") : [el];
-    shapes.forEach(s=>{s.classList.remove("lot-private","lot-future"); s.classList.add("lot-"+sc);});
-    el.style.cursor="pointer"; el.setAttribute("tabindex","0"); el.setAttribute("role","button");
-    el.setAttribute("aria-label",`Lot ${l.lot}, ${l.acres} acres, ${l.status}`);
-    const show=e=>{tip.innerHTML=`<b>${esc(l.street||('Lot '+l.lot))}</b>Lot ${esc(l.lot)} &middot; ${esc(l.acres)} acres${statusClass(l.status)!=='sold'&&l.price?' &middot; '+money(l.price):''} &middot; ${esc(l.status)}`;tip.style.opacity=1;
-      const x=(e.clientX||el.getBoundingClientRect().left)+14, y=(e.clientY||el.getBoundingClientRect().top)+14;
-      tip.style.left=Math.min(x,innerWidth-300)+"px"; tip.style.top=y+"px";};
+  const tip=$("#tip"), byLot={};
+  lots.forEach(l=>byLot[String(l.lot)]=l);
+  box.querySelectorAll('#lots path').forEach(el=>{
+    const id=el.id.slice(4), info=MAP_INFO[id]||{}, l=byLot[id], outlot=id==="outlot";
+    const status=l?l.status:(info.status||"Not Yet Released");
+    const sc=outlot?"outlot":l?statusClass(status):key(status).startsWith("sold")?"sold":"future";
+    el.classList.add("lot-"+sc);
+    const lbl=box.querySelector("#lbl-"+id), sub=lbl&&lbl.querySelector(".sub");
+    if(sub){
+      const bits=[]; if(sc==="sold") bits.push("Sold"); if(sc==="spec") bits.push("Spec Home");
+      if(outlot) bits.push("Outlot");
+      sub.textContent=bits.join(" · ");
+      if(info.name){const t=document.createElementNS("http://www.w3.org/2000/svg","text"); t.setAttribute("class","name"); t.setAttribute("y",bits.length?54:28); t.textContent=info.name; lbl.appendChild(t);}
+      if(sc==="available"||sc==="spec") lbl.classList.add("on-avail");
+    }
+    const title=outlot?"Outlot":(l&&l.street)||("Lot "+id);
+    let line;
+    if(outlot) line="A parcel set aside on the plat, not a homesite";
+    else if(l) line=`Lot ${esc(id)}${l.acres?' &middot; '+esc(l.acres)+' acres':''}${sc!=='sold'&&l.price?' &middot; '+money(l.price):''} &middot; ${esc(status)}`;
+    else line=`Lot ${esc(id)} &middot; ${esc(status)}`;
+    const nm=info.name?`<i style="display:block;font-family:var(--serif);font-size:15px;opacity:.85">${esc(info.name)}</i>`:"";
+    el.setAttribute("tabindex","0"); el.setAttribute("role","button");
+    el.setAttribute("aria-label",(outlot?"Outlot":"Lot "+id)+(info.name?", "+info.name:"")+", "+status);
+    const show=e=>{tip.innerHTML=`<b>${esc(title)}</b>${nm}${line}`;tip.style.opacity=1;
+      const r=el.getBoundingClientRect(), x=(e.clientX||r.left+r.width/2)+14, y=(e.clientY||r.top+r.height/2)+14;
+      tip.style.left=Math.min(x,innerWidth-300)+"px"; tip.style.top=Math.min(y,innerHeight-90)+"px";};
     el.addEventListener("mousemove",show); el.addEventListener("focus",show);
     el.addEventListener("mouseleave",()=>tip.style.opacity=0); el.addEventListener("blur",()=>tip.style.opacity=0);
-    const go=()=>{const row=$("#row-lot-"+CSS.escape(l.lot)); if(!row) return; row.scrollIntoView({behavior:"smooth",block:"center"});
-      row.classList.remove("flash"); void row.offsetWidth; row.classList.add("flash");};
-    el.addEventListener("click",go); el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
+    const go=e=>{ if(!l){show(e);return;} const row=$("#row-lot-"+CSS.escape(id)); if(!row) return; row.scrollIntoView({behavior:"smooth",block:"center"});
+      row.classList.remove("flash"); void row.offsetWidth; row.classList.add("flash"); tip.style.opacity=0;};
+    el.addEventListener("click",go); el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e);}});
   });
 }
 
