@@ -9,6 +9,8 @@
 <meta property="og:description" content="Wooded estate homesites of 1 to 2.6 acres in Oldham County. Marketed exclusively by Jon Mand & Associates.">
 <meta property="og:image" content="images/hero.jpg">
 <link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
@@ -46,7 +48,8 @@ header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-sh
 header.solid{background:var(--navy);box-shadow:0 2px 18px rgba(0,0,0,.18)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
 .brand{text-decoration:none;color:var(--white);line-height:1}
-.brand b{display:block;font:400 24px/1 var(--serif)}
+.brand img{display:block;height:50px;width:auto}
+.hero-logo img{display:block;width:min(520px,82vw);height:auto;margin:0 auto}
 .brand span{display:block;font:600 9px/1 var(--sans);letter-spacing:.42em;margin-top:6px;color:var(--gold)}
 .nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;align-items:center}
 .nav ul a{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--white);opacity:.9}
@@ -265,7 +268,7 @@ footer .brandline i{color:var(--gold)}
 
 <header id="top">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Locust Estates home"><b>Locust</b><span>ESTATES</span></a>
+    <a class="brand" href="#top" aria-label="Locust Estates home"><img src="images/brand/le-logo-white.svg" alt="Locust Estates" width="150" height="48"></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="navlist">MENU</button>
     <ul id="navlist">
       <li><a href="#about">About</a></li>
@@ -280,8 +283,7 @@ footer .brandline i{color:var(--gold)}
 
 <section class="hero">
   <div class="hero-inner">
-    <h1>Locust</h1>
-    <div class="sub">E S T A T E S</div>
+    <h1 class="hero-logo"><img src="images/brand/le-logo-white.svg" alt="Locust Estates" width="520" height="166"></h1>
     <p class="place">Pewee Valley &nbsp;·&nbsp; Oldham County, Kentucky</p>
     <p class="by">Marketed exclusively by</p>
     <div class="firm">
