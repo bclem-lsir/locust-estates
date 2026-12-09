@@ -8,12 +8,13 @@
 <meta property="og:title" content="Locust Estates | Pewee Valley, Kentucky">
 <meta property="og:description" content="Wooded estate homesites of 1 to 2.6 acres in Oldham County. Marketed exclusively by Jon Mand & Associates.">
 <meta property="og:image" content="images/hero.jpg">
+<link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#012147; --navy-2:#0a2c57; --gold:#C9A85A; --gold-dk:#8A6721;
+  --navy:#002349; --navy-2:#0a2c57; --gold:#C29B40; --gold-dk:#8A6721;
   --cream:#F7F6F3; --stone:#EDEBE6; --line:#E4E1DA;
   --ink:#2B3442; --muted:#5E6672; --white:#fff;
   --serif:'Playfair Display',Georgia,serif; --sans:'Raleway',Helvetica,Arial,sans-serif;
@@ -56,7 +57,7 @@ header.solid{background:var(--navy);box-shadow:0 2px 18px rgba(0,0,0,.18)}
 
 /* Hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--white);
-  background:linear-gradient(180deg,rgba(1,33,71,.55),rgba(1,33,71,.35) 45%,rgba(1,33,71,.75)),url('images/hero.jpg') center/cover no-repeat,radial-gradient(ellipse at 50% 30%,#1d4370,#012147 70%)}
+  background:linear-gradient(180deg,rgba(0,35,73,.55),rgba(0,35,73,.35) 45%,rgba(0,35,73,.75)),url('images/hero.jpg') center/cover no-repeat,radial-gradient(ellipse at 50% 30%,#1d4370,#002349 70%)}
 .hero-inner{padding:120px 24px 80px}
 .hero h1{font-size:clamp(54px,9vw,104px);color:var(--gold);letter-spacing:.01em}
 .hero .sub{font:600 12px/1 var(--sans);letter-spacing:.5em;text-transform:uppercase;margin-top:10px;color:var(--white)}
@@ -67,6 +68,13 @@ header.solid{background:var(--navy);box-shadow:0 2px 18px rgba(0,0,0,.18)}
 .hero .firm .bar{width:1px;height:34px;background:rgba(255,255,255,.5)}
 .hero .firm small{display:block;font:600 8px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-align:left}
 .hero .firm .sir{font-size:15px;text-align:left;line-height:1.15}
+.hero .firm{flex-direction:column;gap:22px}
+.logo-jma{width:200px;height:auto;display:block}
+.logo-lsir{width:230px;height:auto;display:block}
+.team .logo-jma{width:220px;margin:18px 0 12px}
+.team .logo-lsir{width:200px;margin:22px 0 10px}
+footer .logos{display:flex;flex-direction:column;align-items:center;gap:22px;margin-bottom:6px}
+footer .logo-jma{width:170px}footer .logo-lsir{width:210px}
 .scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font:600 9px var(--sans);letter-spacing:.3em;opacity:.7;text-decoration:none}
 
 /* Intro */
@@ -102,7 +110,7 @@ header.solid{background:var(--navy);box-shadow:0 2px 18px rgba(0,0,0,.18)}
 .map-tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;padding:10px 14px;font:500 13px/1.4 var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .15s;z-index:60}
 .map-tip b{font-family:var(--serif);font-weight:400;font-size:17px;display:block}
 /* status fills applied to the lot map's lot-N shapes */
-.lot-available{fill:#C9A85A !important;cursor:pointer}
+.lot-available{fill:#C29B40 !important;cursor:pointer}
 .lot-spec{fill:#6d8fb5 !important;cursor:pointer}
 .lot-sold,.lot-pending{fill:#9AA1AB !important;cursor:pointer}
 .lot-private{fill:#e9e4d3 !important}
@@ -169,7 +177,7 @@ td.price{font-weight:600;color:var(--navy);white-space:nowrap}
 .lb-close{top:10px;right:16px}.lb-prev{left:10px}.lb-next{right:10px}
 .lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
 .lb-cap{color:rgba(255,255,255,.85);font:500 13px/1.4 var(--sans);letter-spacing:.04em;text-align:center;max-width:80vw}
-.badge{position:absolute;left:12px;bottom:12px;background:rgba(1,33,71,.82);color:#fff;font:600 9px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:7px 10px}
+.badge{position:absolute;left:12px;bottom:12px;background:rgba(0,35,73,.82);color:#fff;font:600 9px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:7px 10px}
 .spec-media{margin-top:64px}
 .spec-media h3{font:400 24px var(--serif);color:var(--navy);margin:0 0 6px}
 .spec-media .sub{font-size:13px;color:var(--muted);margin:0 0 18px}
@@ -275,9 +283,8 @@ footer .brandline i{color:var(--gold)}
     <p class="place">Pewee Valley &nbsp;·&nbsp; Oldham County, Kentucky</p>
     <p class="by">Marketed exclusively by</p>
     <div class="firm">
-      <div><i>Jon Mand</i> <small style="display:inline">&amp; Associates</small></div>
-      <div class="bar"></div>
-      <div class="sir">Lenihan<br>Sotheby's<small>International Realty</small></div>
+      <img class="logo-jma" src="images/brand/jma-logo-white.svg" alt="Jon Mand &amp; Associates" width="200" height="82">
+      <img class="logo-lsir" src="images/brand/lsir-white.png" alt="Lenihan Sotheby's International Realty" width="230" height="41">
     </div>
     <a class="btn ghost" href="#homesites">View Available Homesites</a>
   </div>
@@ -324,7 +331,7 @@ footer .brandline i{color:var(--gold)}
     </div>
     <div class="map-frame reveal" id="map"></div>
     <div class="legend">
-      <span><i style="background:#C9A85A"></i>Available</span>
+      <span><i style="background:#C29B40"></i>Available</span>
       <span><i style="background:#6d8fb5"></i>Spec Home</span>
       <span><i style="background:#9AA1AB"></i>Pending / Sold</span>
       <span><i style="background:#e9e4d3"></i>Private Homesite</span>
@@ -451,11 +458,12 @@ footer .brandline i{color:var(--gold)}
   <div class="wrap contact-grid">
     <div class="team reveal">
       <div class="eyebrow">Your Listing Team</div>
-      <div class="firmname">Jon Mand<br><i>&amp; Associates</i></div>
+      <img class="logo-jma" src="images/brand/jma-logo-navy.svg" alt="Jon Mand &amp; Associates" width="220" height="90">
       <p>Locust Estates is marketed exclusively by Jon Mand &amp; Associates of Lenihan Sotheby's International Realty. Our team will help you find the right homesite and introduce you to the approved builder.</p>
       <div class="agent"><b>Jon Mand</b><a href="tel:+15024172837">502.417.2837</a><a href="mailto:jmand@lsir.com">jmand@lsir.com</a></div>
       <div class="agent"><b>Brandon Jones</b><a href="tel:+15027180044">502.718.0044</a><a href="mailto:bjones@lsir.com">bjones@lsir.com</a></div>
-      <p style="margin:22px 0 0;font-size:13px">Lenihan Sotheby's International Realty<br>3803 Brownsboro Road, Louisville, KY 40207</p>
+      <img class="logo-lsir" src="images/brand/lsir-navy.png" alt="Lenihan Sotheby's International Realty" width="200" height="36">
+      <p style="margin:0;font-size:13px">Lenihan Sotheby's International Realty<br>3827 Shelbyville Road, Suite 201, Louisville, KY 40207<br>Office 502.899.2129</p>
     </div>
     <div class="reveal">
       <div class="eyebrow">Inquire</div>
@@ -480,12 +488,15 @@ footer .brandline i{color:var(--gold)}
 
 <footer>
   <div class="wrap">
-    <div class="brandline"><i>Jon Mand</i> &amp; Associates &nbsp;|&nbsp; Lenihan Sotheby's International Realty</div>
+    <div class="logos">
+      <img class="logo-jma" src="images/brand/jma-logo-white.svg" alt="Jon Mand &amp; Associates" width="170" height="70">
+      <img class="logo-lsir" src="images/brand/lsir-white.png" alt="Lenihan Sotheby's International Realty" width="210" height="37">
+    </div>
     <nav class="flinks">
       <a href="#about">About</a><a href="#site-map">Site Map</a><a href="#homesites">Homesites</a><a href="#standards">Information</a><a href="#contact">Contact</a>
     </nav>
-    <p class="disc">All information is deemed reliable but is not guaranteed and should be independently verified. Lenihan Sotheby's International Realty | 3803 Brownsboro Road, Louisville, KY 40207 | 502.899.2129. Each office is independently owned and operated. Equal Housing Opportunity.</p>
-    <p class="disc" style="margin-top:14px">&copy; <span id="yr">2026</span> Locust Estates. All rights reserved.</p>
+    <p class="disc">Jon Mand &amp; Associates | Lenihan Sotheby's International Realty | 3827 Shelbyville Road, Suite 201, Louisville, KY 40207 | 502.899.2129. All information is deemed reliable but is not guaranteed and should be independently verified. Renderings are artist's conceptions; final construction may differ.</p>
+    <p class="disc" style="margin-top:14px">&copy;<span id="yr">2026</span> Lenihan Real Estate, LLC. All Rights Reserved. Sotheby's International Realty&reg; and the Sotheby's International Realty Logo are service marks licensed to Sotheby's International Realty Affiliates LLC and used with permission. Lenihan Real Estate, LLC fully supports the principles of the Fair Housing Act and the Equal Opportunity Act. Each franchise is independently owned and operated. Any services or products provided by independently owned and operated franchisees are not provided by, affiliated with or related to Sotheby's International Realty Affiliates LLC nor any of its affiliated companies.</p>
   </div>
 </footer>
 
