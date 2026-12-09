@@ -112,7 +112,7 @@ header.solid{background:var(--navy);box-shadow:0 2px 18px rgba(0,0,0,.18)}
 
 /* Homesites */
 .table-wrap{overflow-x:auto;border:1px solid var(--line)}
-table{width:100%;border-collapse:collapse;min-width:680px}
+table{width:100%;border-collapse:collapse;min-width:760px}
 thead th{background:var(--navy);color:#fff;font:600 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-align:left;padding:18px 20px}
 tbody td{padding:18px 20px;border-top:1px solid var(--line);font-size:15px;vertical-align:top}
 tbody tr:nth-child(even){background:var(--cream)}
@@ -167,6 +167,22 @@ td.price{font-weight:600;color:var(--navy);white-space:nowrap}
 .lightbox img{max-height:88vh;max-width:92vw;object-fit:contain}
 .lightbox button{position:absolute;background:none;border:0;color:#fff;font:400 34px var(--serif);cursor:pointer;padding:16px}
 .lb-close{top:10px;right:16px}.lb-prev{left:10px}.lb-next{right:10px}
+.lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb-cap{color:rgba(255,255,255,.85);font:500 13px/1.4 var(--sans);letter-spacing:.04em;text-align:center;max-width:80vw}
+.badge{position:absolute;left:12px;bottom:12px;background:rgba(1,33,71,.82);color:#fff;font:600 9px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:7px 10px}
+.spec-media{margin-top:64px}
+.spec-media h3{font:400 24px var(--serif);color:var(--navy);margin:0 0 6px}
+.spec-media .sub{font-size:13px;color:var(--muted);margin:0 0 18px}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:40px}
+@media (max-width:700px){.thumbs{grid-template-columns:repeat(3,1fr)}}
+.thumbs button{all:unset;cursor:zoom-in;display:block;aspect-ratio:3/2;overflow:hidden;background:#d9d6cd}
+.thumbs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.thumbs img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.thumbs button:hover img{transform:scale(1.05)}
+td.photo-cell{width:96px;padding:12px 16px}
+.lot-thumb{all:unset;cursor:zoom-in;display:block;width:84px;aspect-ratio:3/2;overflow:hidden;background:#d9d6cd}
+.lot-thumb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lot-thumb img{width:100%;height:100%;object-fit:cover}
 
 /* Location */
 .loc{display:grid;grid-template-columns:1.2fr 1fr;gap:0;background:var(--navy);color:#fff}
@@ -328,7 +344,7 @@ footer .brandline i{color:var(--gold)}
     </div>
     <div class="table-wrap reveal">
       <table>
-        <thead><tr><th>Lot</th><th>Location</th><th>Acres</th><th>Price</th><th>Status</th></tr></thead>
+        <thead><tr><th>Lot</th><th>Photo</th><th>Location</th><th>Acres</th><th>Price</th><th>Status</th></tr></thead>
         <tbody id="lot-rows"></tbody>
       </table>
     </div>
@@ -338,7 +354,7 @@ footer .brandline i{color:var(--gold)}
 
 <section class="section spec" id="spec-home">
   <div class="wrap spec-grid">
-    <div class="photo reveal"><img src="images/spec-home.jpg" alt="5 Banta Boulevard by Haus Luxury Builders" onerror="this.remove()"><div class="ph">Spec home photo</div></div>
+    <div class="photo reveal"><img src="images/spec/rendering-01.jpg" alt="Rendering of the vaulted great room at 5 Banta Boulevard" onerror="this.remove()"><span class="badge">Architectural rendering</span></div>
     <div class="reveal">
       <div class="eyebrow">New Construction</div>
       <h2>5 Banta Boulevard</h2>
@@ -354,6 +370,14 @@ footer .brandline i{color:var(--gold)}
       </ul>
       <a class="btn" href="#contact" data-interest="5 Banta Boulevard (spec home)">Inquire About This Home</a>
     </div>
+  </div>
+  <div class="wrap spec-media reveal">
+    <h3>Interior Renderings</h3>
+    <p class="sub">Architectural renderings of the finished home. Final finishes and furnishings may differ.</p>
+    <div class="thumbs" id="spec-renderings"></div>
+    <h3>Construction Progress</h3>
+    <p class="sub">Photographed November 2026.</p>
+    <div class="thumbs" id="spec-progress"></div>
   </div>
 </section>
 
@@ -407,7 +431,7 @@ footer .brandline i{color:var(--gold)}
 <div class="lightbox" id="lb" aria-hidden="true">
   <button class="lb-close" aria-label="Close">&times;</button>
   <button class="lb-prev" aria-label="Previous">&lsaquo;</button>
-  <img alt="">
+  <figure><img alt=""><figcaption class="lb-cap"></figcaption></figure>
   <button class="lb-next" aria-label="Next">&rsaquo;</button>
 </div>
 
@@ -474,6 +498,7 @@ const SHEET_CSV_URL = "";
 const FORMSPREE_ID = "xnpvjdbk";
 // 3) Gallery photos in /images/gallery (file name, caption)
 const GALLERY = [
+  ["gallery/10.jpg","Locust Estates and its wooded setting, October 2026"],
   ["gallery/01.jpg","Locust Estates from above, October 2026"],
   ["gallery/02.jpg","Construction underway along Banta Boulevard"],
   ["gallery/03.jpg","Kensington Court cul-de-sac"],
@@ -482,8 +507,37 @@ const GALLERY = [
   ["gallery/06.jpg","Banta Boulevard"],
   ["gallery/07.jpg","The community and its wooded setting"],
   ["gallery/08.jpg","Rolling, wooded terrain"],
-  ["gallery/09.jpg","5 Banta Boulevard and neighboring homesites"]
+  ["gallery/09.jpg","5 Banta Boulevard and neighboring homesites"],
+  ["gallery/11.jpg","5 Banta Boulevard from above, November 2026"],
+  ["gallery/12.jpg","5 Banta Boulevard and Banta Boulevard, November 2026"],
+  ["gallery/13.jpg","5 Banta Boulevard, October 2026"]
 ];
+// 4) Spec home images in /images/spec (file name, caption)
+const SPEC_RENDERINGS = [
+  ["spec/rendering-01.jpg","Great room (rendering)"],
+  ["spec/rendering-02.jpg","Kitchen (rendering)"],
+  ["spec/rendering-03.jpg","Fireplace (rendering)"],
+  ["spec/rendering-04.jpg","Bedroom suite (rendering)"],
+  ["spec/rendering-05.jpg","Primary shower (rendering)"],
+  ["spec/rendering-06.jpg","Dining room (rendering)"],
+  ["spec/rendering-07.jpg","Laundry and mudroom (rendering)"],
+  ["spec/rendering-08.jpg","Indoor-outdoor living (rendering)"],
+  ["spec/rendering-09.jpg","Gym (rendering)"]
+];
+const SPEC_PROGRESS = [
+  ["spec/progress-01.jpg","Front elevation, November 2026"],
+  ["spec/progress-02.jpg","Front elevation, November 2026"],
+  ["spec/progress-03.jpg","Exterior, November 2026"],
+  ["spec/progress-04.jpg","Interior, November 2026"],
+  ["spec/progress-05.jpg","Interior, November 2026"],
+  ["spec/progress-06.jpg","Interior, November 2026"],
+  ["spec/progress-07.jpg","Exterior, November 2026"],
+  ["spec/progress-08.jpg","Exterior, November 2026"],
+  ["spec/progress-09.jpg","Aerial view, November 2026"],
+  ["spec/progress-10.jpg","Aerial view, November 2026"]
+];
+// 5) Lot photos in /images/lots, named lot-<number>.jpg (lot outlined on a drone photo)
+const LOT_PHOTOS = ["3","4","5","6","7","8","9","23"];
 /* ========================================================== */
 
 // Built-in fallback (used if the sheet is blank or unreachable). Per Abby/Luke, Nov 20, 2026.
@@ -529,10 +583,13 @@ async function loadLots(){
 function renderTable(lots){
   $("#lot-rows").innerHTML = lots.map(l=>{
     const sc=statusClass(l.status);
-    return `<tr id="row-lot-${esc(l.lot)}"><td class="lotno">${esc(l.lot)}</td>
+    const ph = LOT_PHOTOS.includes(String(l.lot)) ? `<button class="lot-thumb" data-lot-photo="${esc(l.lot)}" aria-label="View photo of Lot ${esc(l.lot)}"><img src="images/lots/lot-${esc(l.lot)}.jpg" alt="" loading="lazy"></button>` : "";
+    return `<tr id="row-lot-${esc(l.lot)}"><td class="lotno">${esc(l.lot)}</td><td class="photo-cell">${ph}</td>
       <td>${esc(l.street)}${l.notes?`<span class="note">${esc(l.notes)}</span>`:""}</td>
       <td>${esc(l.acres)}</td><td class="price">${sc==="sold"?"&mdash;":money(l.price)}</td>
       <td><span class="pill ${sc}">${esc(l.status)}</span></td></tr>`;}).join("");
+  const lotList=lots.filter(l=>LOT_PHOTOS.includes(String(l.lot))).map(l=>({src:`images/lots/lot-${l.lot}.jpg`,cap:`Lot ${l.lot} · ${l.street} · ${l.acres} acres${statusClass(l.status)==="spec"?" (spec home)":" (approximate boundary)"}`}));
+  document.querySelectorAll("[data-lot-photo]").forEach(b=>b.addEventListener("click",()=>openLightbox(lotList, lotList.findIndex(x=>x.src.endsWith(`lot-${b.dataset.lotPhoto}.jpg`)))));
   const avail=lots.filter(l=>statusClass(l.status)==="available").length;
   document.querySelectorAll("[data-count-available]").forEach(el=>el.textContent=avail);
   const sel=$("#f-int");
@@ -572,20 +629,36 @@ async function loadMap(lots){
   });
 }
 
-function gallery(){
-  const g=$("#gal"), lb=$("#lb"), img=$("img",lb); let shown=[], i=0;
-  GALLERY.forEach(([src,cap])=>{
-    const f=document.createElement("figure"); const im=new Image(); im.alt=cap; im.src="images/"+src;
-    im.onerror=()=>f.remove(); im.onload=()=>{shown=[...g.querySelectorAll("img")];};
-    f.appendChild(im); g.appendChild(f);
-    f.addEventListener("click",()=>{shown=[...g.querySelectorAll("img")]; i=shown.indexOf(im); open();});
-  });
-  const open=()=>{img.src=shown[i].src; img.alt=shown[i].alt; lb.classList.add("open"); lb.setAttribute("aria-hidden","false");};
-  const close=()=>{lb.classList.remove("open"); lb.setAttribute("aria-hidden","true");};
-  $(".lb-close",lb).onclick=close; lb.onclick=e=>{if(e.target===lb) close();};
-  $(".lb-prev",lb).onclick=()=>{i=(i-1+shown.length)%shown.length;open();};
-  $(".lb-next",lb).onclick=()=>{i=(i+1)%shown.length;open();};
+const LB={list:[],i:0};
+function openLightbox(list,i){
+  const lb=$("#lb"); LB.list=list; LB.i=Math.max(0,i);
+  const show=()=>{const it=LB.list[LB.i]; $("img",lb).src=it.src; $("img",lb).alt=it.cap; $(".lb-cap",lb).textContent=it.cap;};
+  LB.show=show; show(); lb.classList.add("open"); lb.setAttribute("aria-hidden","false");
+  $(".lb-prev",lb).style.display=$(".lb-next",lb).style.display = list.length>1?"":"none";
+}
+function lightboxSetup(){
+  const lb=$("#lb"); const close=()=>{lb.classList.remove("open"); lb.setAttribute("aria-hidden","true");};
+  $(".lb-close",lb).onclick=close; lb.onclick=e=>{if(e.target===lb||e.target.tagName==="FIGURE") close();};
+  $(".lb-prev",lb).onclick=()=>{LB.i=(LB.i-1+LB.list.length)%LB.list.length;LB.show();};
+  $(".lb-next",lb).onclick=()=>{LB.i=(LB.i+1)%LB.list.length;LB.show();};
   addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return; if(e.key==="Escape")close(); if(e.key==="ArrowLeft")$(".lb-prev",lb).click(); if(e.key==="ArrowRight")$(".lb-next",lb).click();});
+}
+function thumbs(boxId,items){
+  const box=$("#"+boxId); if(!box) return;
+  const list=items.map(([src,cap])=>({src:"images/"+src,cap}));
+  list.forEach((it,i)=>{const b=document.createElement("button"); b.setAttribute("aria-label",it.cap);
+    const im=new Image(); im.src=it.src; im.alt=""; im.loading="lazy"; b.appendChild(im);
+    b.addEventListener("click",()=>openLightbox(list,i)); box.appendChild(b);});
+}
+function gallery(){
+  const g=$("#gal"); const list=[];
+  GALLERY.forEach(([src,cap])=>{
+    const it={src:"images/"+src,cap}; list.push(it);
+    const f=document.createElement("figure"); const im=new Image(); im.alt=cap; im.src=it.src;
+    im.onerror=()=>{f.remove(); const k=list.indexOf(it); if(k>-1) list.splice(k,1);};
+    f.appendChild(im); g.appendChild(f);
+    f.addEventListener("click",()=>openLightbox(list,list.indexOf(it)));
+  });
   setTimeout(()=>{ if(!g.children.length) $("#gallery").style.display="none"; },4000);
 }
 
@@ -615,7 +688,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 $("#yr").textContent=new Date().getFullYear();
 
-(async()=>{ const lots=await loadLots(); renderTable(lots); loadMap(lots); gallery(); form(); })();
+(async()=>{ const lots=await loadLots(); lightboxSetup(); renderTable(lots); loadMap(lots); gallery(); thumbs("spec-renderings",SPEC_RENDERINGS); thumbs("spec-progress",SPEC_PROGRESS); form(); })();
 </script>
 </body>
 </html>
