@@ -206,7 +206,9 @@ td.photo-cell{width:96px;padding:12px 16px}
 .team .firmname{font:400 30px/1.15 var(--serif);color:var(--navy);margin:14px 0 6px}
 .team .firmname i{color:var(--gold-dk)}
 .team p{color:var(--muted);font-size:15px}
-.agent{border-top:1px solid var(--line);padding:16px 0 4px}
+.agent{border-top:1px solid var(--line);padding:16px 0;display:flex;gap:18px;align-items:center}
+.agent img{width:88px;height:110px;object-fit:cover;flex:none}
+.agent .role{display:block;font:600 9px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .agent b{display:block;font:400 22px var(--serif);color:var(--navy);margin-bottom:4px}
 .agent a{display:inline-block;margin-right:18px;font-size:14px;color:var(--gold-dk);text-decoration:none}
 .agent a:hover{text-decoration:underline}
@@ -460,8 +462,8 @@ footer .brandline i{color:var(--gold)}
       <div class="eyebrow">Your Listing Team</div>
       <img class="logo-jma" src="images/brand/jma-logo-navy.svg" alt="Jon Mand &amp; Associates" width="220" height="90">
       <p>Locust Estates is marketed exclusively by Jon Mand &amp; Associates of Lenihan Sotheby's International Realty. Our team will help you find the right homesite and introduce you to the approved builder.</p>
-      <div class="agent"><b>Jon Mand</b><a href="tel:+15024172837">502.417.2837</a><a href="mailto:jmand@lsir.com">jmand@lsir.com</a></div>
-      <div class="agent"><b>Brandon Jones</b><a href="tel:+15027180044">502.718.0044</a><a href="mailto:bjones@lsir.com">bjones@lsir.com</a></div>
+      <div class="agent"><img src="images/team/jon-mand.jpg" alt="Jon Mand" width="88" height="110" loading="lazy"><div><b>Jon Mand</b><span class="role">Broker, Jon Mand &amp; Associates</span><a href="tel:+15024172837">502.417.2837</a><a href="mailto:jmand@lsir.com">jmand@lsir.com</a></div></div>
+      <div class="agent"><img src="images/team/brandon-jones.jpg" alt="Brandon Jones" width="88" height="110" loading="lazy"><div><b>Brandon Jones</b><span class="role">Sales Associate</span><a href="tel:+15027180044">502.718.0044</a><a href="mailto:bjones@lsir.com">bjones@lsir.com</a></div></div>
       <img class="logo-lsir" src="images/brand/lsir-navy.png" alt="Lenihan Sotheby's International Realty" width="200" height="36">
       <p style="margin:0;font-size:13px">Lenihan Sotheby's International Realty<br>3827 Shelbyville Road, Suite 201, Louisville, KY 40207<br>Office 502.899.2129</p>
     </div>
