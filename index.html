@@ -116,14 +116,13 @@ footer .logo-jma{width:170px}footer .logo-lsir{width:210px}
 .map-tip b{font-family:var(--serif);font-weight:400;font-size:17px;display:block}
 /* status fills applied to the lot map's lot-N shapes */
 .map-frame{padding:0;background:#e6e1d4;overflow:hidden}
-#lots path{fill:transparent;stroke:rgba(255,255,255,.9);stroke-width:3;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .2s,fill .2s}
-#lots .lot-available{fill:#C29B40;fill-opacity:.5;stroke:#fff6dc}
-#lots .lot-spec{fill:#3f6f9f;fill-opacity:.5}
-#lots .lot-sold,#lots .lot-pending{fill:#2d3a4a;fill-opacity:.18}
-#lots .lot-future{fill:#fff;fill-opacity:.08}
-#lots .lot-outlot{fill:#fff;fill-opacity:0;stroke-dasharray:10 8}
-#lots path:hover,#lots path:focus,#lots path.hl{fill-opacity:.72;outline:none}
-#lots .lot-future:hover,#lots .lot-future:focus,#lots .lot-outlot:hover{fill-opacity:.25}
+#lots path{fill:#fff;fill-opacity:0;stroke:none;cursor:pointer;mix-blend-mode:multiply;transition:fill-opacity .25s}
+#lots .lot-available{fill:#d9ab45;fill-opacity:.42}
+#lots .lot-spec{fill:#6f97c2;fill-opacity:.42}
+#lots .lot-sold,#lots .lot-pending{fill:#8b8f86;fill-opacity:.3}
+#lots .lot-future,#lots .lot-outlot,#lots .area{fill:#c9c0a4;fill-opacity:0}
+#lots path:hover,#lots path:focus,#lots path.hl{fill-opacity:.62;outline:none}
+#lots .lot-future:hover,#lots .lot-future:focus,#lots .lot-outlot:hover,#lots .area:hover,#lots .area:focus{fill-opacity:.4}
 #map-labels{pointer-events:none}
 #map-labels text{text-anchor:middle;paint-order:stroke;stroke:rgba(247,244,236,.85);stroke-width:6px;stroke-linejoin:round;fill:#0c2a1c}
 #map-labels .num{font:400 40px/1 var(--serif)}
@@ -388,8 +387,8 @@ footer .brandline i{color:var(--gold)}
     <div class="map-frame reveal" id="map"></div>
     <div class="legend">
       <span><i style="background:#C29B40"></i>Available</span>
-      <span><i style="background:#5b84ae"></i>Spec Home</span>
-      <span><i style="background:#6f7681"></i>Sold</span>
+      <span><i style="background:#8aa9cc"></i>Spec Home</span>
+      <span><i style="background:#9a9c94"></i>Sold</span>
       <span><i style="background:transparent"></i>Not Yet Released</span>
     </div>
   </div>
@@ -661,7 +660,7 @@ async function loadMap(lots){
   }
   const tip=$("#tip"), byLot={};
   lots.forEach(l=>byLot[String(l.lot)]=l);
-  box.querySelectorAll('#lots path').forEach(el=>{
+  box.querySelectorAll('#lots path[id^="lot-"]').forEach(el=>{
     const id=el.id.slice(4), info=MAP_INFO[id]||{}, l=byLot[id], outlot=id==="outlot";
     const status=l?l.status:(info.status||"Not Yet Released");
     const sc=outlot?"outlot":l?statusClass(status):key(status).startsWith("sold")?"sold":"future";
@@ -690,6 +689,15 @@ async function loadMap(lots){
     const go=e=>{ if(!l){show(e);return;} const row=$("#row-lot-"+CSS.escape(id)); if(!row) return; row.scrollIntoView({behavior:"smooth",block:"center"});
       row.classList.remove("flash"); void row.offsetWidth; row.classList.add("flash"); tip.style.opacity=0;};
     el.addEventListener("click",go); el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e);}});
+  });
+  const AREAS={pond:["Community Pond","Shared green space with pond and walking trails"],green:["Entrance Green","Wooded open space at the community entrance"]};
+  box.querySelectorAll('#lots .area').forEach(el=>{
+    const [t,d]=AREAS[el.id.slice(5)]||["Open space",""];
+    el.setAttribute("tabindex","0"); el.setAttribute("aria-label",t);
+    const show=e=>{tip.innerHTML=`<b>${t}</b>${d}`;tip.style.opacity=1;const r=el.getBoundingClientRect(),x=(e.clientX||r.left+r.width/2)+14,y=(e.clientY||r.top+r.height/2)+14;
+      tip.style.left=Math.min(x,innerWidth-300)+"px";tip.style.top=Math.min(y,innerHeight-90)+"px";};
+    el.addEventListener("mousemove",show);el.addEventListener("focus",show);el.addEventListener("click",show);
+    el.addEventListener("mouseleave",()=>tip.style.opacity=0);el.addEventListener("blur",()=>tip.style.opacity=0);
   });
 }
 
