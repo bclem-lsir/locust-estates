@@ -94,6 +94,8 @@ footer .logo-jma{width:170px}footer .logo-lsir{width:210px}
 .stat span{display:block;font:600 9px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:8px}
 .photo{position:relative;background:linear-gradient(135deg,#dfe3d8,#b9c1ad);aspect-ratio:4/5;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover}
+.intro-photo{display:block;width:100%;padding:0;border:0;cursor:zoom-in}
+.intro-photo img{transition:transform .8s ease}.intro-photo:hover img{transform:scale(1.02)}
 .photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:600 10px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#4b5442}
 .cap{font-size:12px;color:var(--muted);margin-top:10px;font-style:italic}
 
@@ -266,6 +268,7 @@ footer .brandline i{color:var(--gold)}
   .gal{grid-template-columns:repeat(2,1fr)}
   .loc .txt{padding:56px 24px}
   .photo{aspect-ratio:4/3}
+  .intro-photo img{object-position:50% 70%}
 }
 @media (max-width:860px){
   .menu-btn{display:block}
@@ -331,8 +334,8 @@ footer .brandline i{color:var(--gold)}
       <a class="btn" href="#homesites">View Available Homesites &rarr;</a>
     </div>
     <div class="reveal">
-      <div class="photo"><img src="images/intro.jpg" alt="Aerial view of Banta Boulevard and the wooded homesites" onerror="this.remove()"><div class="ph">Entrance photo</div></div>
-      <div class="cap">Banta Boulevard winds through mature hardwoods.</div>
+      <button type="button" class="photo intro-photo" id="intro-photo" aria-label="View the entrance rendering larger"><img src="images/entrance.jpg" alt="Rendering of the stone-pillared, gated entrance to Locust Estates lined with lanterns and flowering trees" onerror="this.remove()"><span class="badge">Rendering</span></button>
+      <div class="cap">The entrance to Locust Estates, as envisioned. Artist&rsquo;s rendering.</div>
     </div>
   </div>
 </section>
@@ -721,6 +724,7 @@ function thumbs(boxId,items){
   list.forEach((it,i)=>{const b=document.createElement("button"); b.setAttribute("aria-label",it.cap);
     const im=new Image(); im.src=it.src; im.alt=""; im.loading="lazy"; b.appendChild(im);
     b.addEventListener("click",()=>openLightbox(list,i)); box.appendChild(b);});
+  if(boxId==="spec-renderings"){const ip=$("#intro-photo"); if(ip&&!ip.dataset.on){ip.dataset.on=1; ip.addEventListener("click",()=>openLightbox([{src:"images/entrance-wide.jpg",cap:"The entrance to Locust Estates (artist\u2019s rendering)"}],0));}}
   if(boxId==="spec-renderings"){const e=$("#spec-ext"); if(e) e.addEventListener("click",()=>openLightbox(list,0));}
 }
 function gallery(){
