@@ -19,14 +19,14 @@
 <style>
 :root{
   --navy:#002349; --navy-2:#0a2c57; --gold:#C29B40; --gold-dk:#8A6721;
-  --cream:#F7F6F3; --stone:#EDEBE6; --line:#E4E1DA;
+  --cream:#F7F6F3; --stone:#EDEBE6; --parch:#F6F3EC; --parch-dk:#E5DFD3; --line:#E4E1DA;
   --ink:#2B3442; --muted:#5E6672; --white:#fff;
   --serif:'Playfair Display',Georgia,serif; --sans:'Raleway',Helvetica,Arial,sans-serif;
   --wrap:1160px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--white);color:var(--ink);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--parch);color:var(--ink);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
@@ -100,27 +100,28 @@ footer .logo-jma{width:170px}footer .logo-lsir{width:210px}
 .cap{font-size:12px;color:var(--muted);margin-top:10px;font-style:italic}
 
 /* Features */
-.features{background:var(--cream)}
+.features{background:var(--parch-dk)}
 .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.feat{background:var(--white);padding:40px 34px;border-top:2px solid var(--gold)}
+.feat{background:var(--parch);padding:40px 34px;border-top:2px solid var(--gold)}
 .feat h3{font-size:24px;color:var(--navy);margin:14px 0 12px}
 .feat p{margin:0;color:var(--muted);font-size:15px}
 
 /* Site map */
-.sitemap{background:var(--navy)}
-.map-frame{background:var(--cream);padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.sitemap{background:var(--parch-dk)}
+#standards{background:var(--parch-dk)}
+.map-frame{background:transparent;padding:0;-webkit-mask-image:radial-gradient(ellipse 58% 60% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 58% 60% at 50% 50%,#000 78%,transparent 100%)}
 .map-frame svg{width:100%;height:auto;display:block}
 .map-ph{aspect-ratio:16/10;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;background:repeating-linear-gradient(45deg,#f2f0eb,#f2f0eb 12px,#ece9e2 12px,#ece9e2 24px);color:var(--muted);padding:30px}
 .map-ph b{font:400 26px var(--serif);color:var(--navy)}
-.legend{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:#fff;font:600 10px var(--sans);letter-spacing:.2em;text-transform:uppercase}
-.legend i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:1px solid rgba(255,255,255,.5)}
+.legend{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:var(--navy);font:600 10px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.legend i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:1px solid rgba(0,35,73,.35)}
 .map-tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;padding:10px 14px;font:500 13px/1.4 var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .15s;z-index:60}
 .map-tip b{font-family:var(--serif);font-weight:400;font-size:17px;display:block}
 /* status fills applied to the lot map's lot-N shapes */
 .map-frame{padding:0;background:#e6e1d4;overflow:hidden}
 #lots path{fill:#fff;fill-opacity:0;stroke:none;cursor:pointer;mix-blend-mode:multiply;transition:fill-opacity .25s}
 #lots .lot-available{fill:#d9ab45;fill-opacity:.42}
-#lots .lot-spec{fill:#6f97c2;fill-opacity:.42}
+#lots .lot-spec{fill:#d9ab45;fill-opacity:.42}
 #lots .lot-sold,#lots .lot-pending{fill:#8b8f86;fill-opacity:.3}
 #lots .lot-future,#lots .lot-outlot,#lots .area{fill:#c9c0a4;fill-opacity:0}
 #lots path:hover,#lots path:focus,#lots path.hl{fill-opacity:.62;outline:none}
@@ -150,11 +151,12 @@ td.price{font-weight:600;color:var(--navy);white-space:nowrap}
 .pill.available{background:var(--navy);color:#fff}
 .pill.pending{background:var(--gold);color:var(--navy)}
 .pill.sold{background:#C9CDD3;color:var(--ink)}
-.pill.spec{background:#6d8fb5;color:#fff}
+.pill.spec{background:var(--navy);color:#fff}
+.tag-spec{display:inline-block;margin-left:10px;vertical-align:2px;font:600 9px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:6px 8px;border:1px solid var(--gold);color:var(--gold-dk)}
 .fine{font-size:12px;color:var(--muted);text-align:center;margin-top:16px}
 
 /* Spec home */
-.spec{background:var(--stone)}
+.spec{background:var(--parch)}
 .spec-hero{margin-bottom:56px}
 .spec-ext{display:block;position:relative;width:100%;padding:0;border:0;background:#dfe3d8;cursor:zoom-in;aspect-ratio:2000/670;overflow:hidden}
 .spec-ext img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
@@ -189,7 +191,7 @@ td.price{font-weight:600;color:var(--navy);white-space:nowrap}
 .doc span{display:block;font:600 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dk);margin-top:8px}
 
 /* Gallery */
-.gallery{background:var(--cream)}
+.gallery{background:var(--parch)}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .gal figure{margin:0;position:relative;aspect-ratio:1;background:linear-gradient(135deg,#dfe3d8,#c3c9b7);overflow:hidden;cursor:zoom-in}
 .gal figure:first-child{grid-column:span 2;grid-row:span 2}
@@ -218,12 +220,12 @@ td.photo-cell{width:96px;padding:12px 16px}
 .lot-thumb img{width:100%;height:100%;object-fit:cover}
 
 /* Location */
-.loc{display:grid;grid-template-columns:1.2fr 1fr;gap:0;background:var(--navy);color:#fff}
+.loc{display:grid;grid-template-columns:1.2fr 1fr;gap:0;background:var(--parch-dk);color:var(--ink)}
 .loc iframe{width:100%;height:100%;min-height:440px;border:0;display:block;filter:grayscale(.3)}
 .loc .txt{padding:72px 56px}
 .loc h2{margin-top:14px}
 .loc p{opacity:.85}
-.loc .addr{font:600 12px/1.8 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:24px}
+.loc .addr{font:600 12px/1.8 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dk);margin-top:24px}
 
 /* Contact */
 .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px}
@@ -328,7 +330,7 @@ footer .brandline i{color:var(--gold)}
       <p>Construction is already underway, with several homesites committed to multimillion-dollar custom residences. Thoughtful architectural standards ensure a cohesive collection of distinguished homes, while the community remains minutes from the shopping, dining and schools of eastern Jefferson County.</p>
       <div class="stats">
         <div class="stat"><b>32</b><span>Homesites, Two Phases</span></div>
-        <div class="stat"><b data-count-available>7</b><span>Offered by JMA</span></div>
+        <div class="stat"><b data-count-available>8</b><span>Offered by JMA</span></div>
         <div class="stat"><b>1–2.6</b><span>Acre Homesites</span></div>
       </div>
       <a class="btn" href="#homesites">View Available Homesites &rarr;</a>
@@ -379,18 +381,17 @@ footer .brandline i{color:var(--gold)}
   </div>
 </section>
 
-<section class="section sitemap on-dark" id="site-map">
+<section class="section sitemap" id="site-map">
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">The Plan</div>
       <h2>Site Map</h2>
       <div class="rule"></div>
-      <p style="color:rgba(255,255,255,.8)">Thirty-two homesites along Banta Boulevard and Kensington Court, set among mature woods and ponds. Select any homesite for details; highlighted homesites are offered through Jon Mand &amp; Associates.</p>
+      <p>Thirty-two homesites along Banta Boulevard and Kensington Court, set among mature woods and ponds. Select any homesite for details; highlighted homesites are offered through Jon Mand &amp; Associates.</p>
     </div>
     <div class="map-frame reveal" id="map"></div>
     <div class="legend">
       <span><i style="background:#C29B40"></i>Available</span>
-      <span><i style="background:#8aa9cc"></i>Spec Home</span>
       <span><i style="background:#9a9c94"></i>Sold</span>
       <span><i style="background:transparent"></i>Not Yet Released</span>
     </div>
@@ -449,8 +450,8 @@ footer .brandline i{color:var(--gold)}
     </div>
     <div class="docs">
       <a class="doc reveal" href="docs/locust-estates-deed-restrictions.pdf" target="_blank" rel="noopener"><b>Deed Restrictions</b><span>PDF Download</span></a>
-      <a class="doc reveal" href="docs/locust-estates-plat-section-1a.pdf" target="_blank" rel="noopener"><b>Record Plat, Section 1A</b><span>PDF Download</span></a>
-      <a class="doc reveal" href="docs/locust-estates-plat-section-1b.pdf" target="_blank" rel="noopener"><b>Record Plat, Section 1B</b><span>PDF Download</span></a>
+      <a class="doc reveal" href="docs/locust-estates-record-plat.pdf" target="_blank" rel="noopener"><b>Record Plat</b><span>Sections 1A &amp; 1B &middot; PDF</span></a>
+      <a class="doc reveal" href="docs/locust-estates-building-faq.pdf" target="_blank" rel="noopener"><b>Building FAQ</b><span>PDF Download</span></a>
     </div>
   </div>
 </section>
@@ -472,7 +473,7 @@ footer .brandline i{color:var(--gold)}
   <button class="lb-next" aria-label="Next">&rsaquo;</button>
 </div>
 
-<section class="loc on-dark" id="location">
+<section class="loc" id="location">
   <iframe title="Map of Locust Estates" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
     src="https://www.google.com/maps?q=Banta+Boulevard,+Pewee+Valley,+KY+40056&z=15&output=embed"></iframe>
   <div class="txt">
@@ -637,12 +638,12 @@ function renderTable(lots){
     const sc=statusClass(l.status);
     const ph = LOT_PHOTOS.includes(String(l.lot)) ? `<button class="lot-thumb" data-lot-photo="${esc(l.lot)}" aria-label="View photo of Lot ${esc(l.lot)}"><img src="images/lots/lot-${esc(l.lot)}.jpg" alt="" loading="lazy"></button>` : "";
     return `<tr id="row-lot-${esc(l.lot)}"><td class="lotno">${esc(l.lot)}</td><td class="photo-cell">${ph}</td>
-      <td>${esc(l.street)}${l.notes?`<span class="note">${esc(l.notes)}</span>`:""}</td>
+      <td>${esc(l.street)}${sc==="spec"?` <span class="tag-spec">Spec Home</span>`:""}${l.notes?`<span class="note">${esc(l.notes)}</span>`:""}</td>
       <td>${esc(l.acres)}</td><td class="price">${sc==="sold"?"&mdash;":money(l.price)}</td>
-      <td><span class="pill ${sc}">${esc(l.status)}</span></td></tr>`;}).join("");
+      <td><span class="pill ${sc==="spec"?"available":sc}">${sc==="spec"?"Available":esc(l.status)}</span></td></tr>`;}).join("");
   const lotList=lots.filter(l=>LOT_PHOTOS.includes(String(l.lot))).map(l=>({src:`images/lots/lot-${l.lot}.jpg`,cap:`${l.street} · Lot ${l.lot} · ${l.acres} acres${statusClass(l.status)==="spec"?" (spec home)":" (approximate boundary)"}`}));
   document.querySelectorAll("[data-lot-photo]").forEach(b=>b.addEventListener("click",()=>openLightbox(lotList, lotList.findIndex(x=>x.src.endsWith(`lot-${b.dataset.lotPhoto}.jpg`)))));
-  const avail=lots.filter(l=>statusClass(l.status)==="available").length;
+  const avail=lots.filter(l=>["available","spec"].includes(statusClass(l.status))).length;
   document.querySelectorAll("[data-count-available]").forEach(el=>el.textContent=avail);
   const sel=$("#f-int");
   lots.filter(l=>statusClass(l.status)!=="sold").forEach(l=>{
@@ -679,7 +680,7 @@ async function loadMap(lots){
     const title=outlot?"Outlot":(l&&l.street)||("Lot "+id);
     let line;
     if(outlot) line="A parcel set aside on the plat, not a homesite";
-    else if(l) line=`Lot ${esc(id)}${l.acres?' &middot; '+esc(l.acres)+' acres':''}${sc!=='sold'&&l.price?' &middot; '+money(l.price):''} &middot; ${esc(status)}`;
+    else if(l) line=`Lot ${esc(id)}${l.acres?' &middot; '+esc(l.acres)+' acres':''}${sc!=='sold'&&l.price?' &middot; '+money(l.price):''} &middot; ${sc==='spec'?'Available &middot; Spec home':esc(status)}`;
     else line=`Lot ${esc(id)} &middot; ${esc(status)}`;
     const nm=info.name?`<i style="display:block;font-family:var(--serif);font-size:15px;opacity:.85">${esc(info.name)}</i>`:"";
     el.setAttribute("tabindex","0"); el.setAttribute("role","button");
