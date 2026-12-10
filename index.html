@@ -63,7 +63,10 @@ header.solid{background:var(--navy);box-shadow:0 2px 18px rgba(0,0,0,.18)}
 /* Hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--white);
   background:linear-gradient(180deg,rgba(0,35,73,.55),rgba(0,35,73,.35) 45%,rgba(0,35,73,.75)),url('images/hero.jpg') center/cover no-repeat,radial-gradient(ellipse at 50% 30%,#1d4370,#002349 70%)}
-.hero-inner{padding:120px 24px 80px}
+.hero-inner{padding:120px 24px 80px;position:relative;z-index:2}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,35,73,.55),rgba(0,35,73,.35) 45%,rgba(0,35,73,.75))}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}}
 .hero h1{font-size:clamp(54px,9vw,104px);color:var(--gold);letter-spacing:.01em}
 .hero .sub{font:600 12px/1 var(--sans);letter-spacing:.5em;text-transform:uppercase;margin-top:10px;color:var(--white)}
 .hero .place{font:500 13px/1.6 var(--sans);letter-spacing:.26em;text-transform:uppercase;margin:34px 0 0;opacity:.95}
@@ -80,7 +83,7 @@ header.solid{background:var(--navy);box-shadow:0 2px 18px rgba(0,0,0,.18)}
 .team .logo-lsir{width:200px;margin:22px 0 10px}
 footer .logos{display:flex;flex-direction:column;align-items:center;gap:22px;margin-bottom:6px}
 footer .logo-jma{width:170px}footer .logo-lsir{width:210px}
-.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font:600 9px var(--sans);letter-spacing:.3em;opacity:.7;text-decoration:none}
+.scroll-cue{position:absolute;z-index:2;bottom:26px;left:50%;transform:translateX(-50%);font:600 9px var(--sans);letter-spacing:.3em;opacity:.7;text-decoration:none}
 
 /* Intro */
 .intro{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
@@ -335,6 +338,8 @@ footer .brandline i{color:var(--gold)}
 </header>
 
 <section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg" aria-hidden="true"><source src="video/hero.mp4" type="video/mp4"></video>
+  <div class="hero-shade"></div>
   <div class="hero-inner">
     <h1 class="hero-logo"><img src="images/brand/le-logo-white.svg" alt="Locust Estates" width="520" height="166"></h1>
     <p class="place">Pewee Valley &nbsp;·&nbsp; Oldham County, Kentucky</p>
