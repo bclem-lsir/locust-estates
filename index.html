@@ -121,7 +121,7 @@ footer .logo-jma{width:170px}footer .logo-lsir{width:210px}
 .legend{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:var(--navy);font:600 10px var(--sans);letter-spacing:.2em;text-transform:uppercase}
 .legend i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:1px solid rgba(0,35,73,.35)}
 .map-tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;padding:10px 14px;font:500 13px/1.4 var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .15s;z-index:60}
-.map-tip.has-img{display:flex;gap:14px;align-items:center;padding:10px 16px 10px 10px}.map-tip img{width:120px;height:84px;object-fit:cover;display:block;flex:none}
+.map-tip.has-img{display:flex;gap:14px;align-items:center;padding:10px 16px 10px 10px}.map-tip img{width:160px;height:84px;object-fit:cover;display:block;flex:none}
 .map-tip b{font-family:var(--serif);font-weight:400;font-size:17px;display:block}
 /* status fills applied to the lot map's lot-N shapes */
 .map-frame{padding:0;background:#e6e1d4;overflow:hidden}
@@ -363,7 +363,7 @@ footer .brandline i{color:var(--gold)}
       <p>Construction is underway on several multimillion-dollar custom homes. Thoughtful architectural standards ensure a cohesive collection of distinguished residences, while the community remains just minutes from fine shopping and dining.</p>
       <div class="stats">
         <div class="stat"><b>32</b><span>Homesites, Two Phases</span></div>
-        <a class="stat stat-link" href="#homesites"><b data-count-available>8</b><span>Homesites Available &rarr;</span></a>
+        
         <div class="stat"><b>1–2.6</b><span>Acre Homesites</span></div>
       </div>
       <a class="btn" href="#homesites">View Available Homesites &rarr;</a>
@@ -602,7 +602,7 @@ const SPEC_PROGRESS = [
   ["spec/progress-10.jpg","Aerial view, November 2026"]
 ];
 // 5) Lot photos in /images/lots, named lot-<number>.jpg (lot outlined on a drone photo)
-const TIP_IMG = {"5":"spec/rendering-01.jpg"};  // image shown in the map tooltip
+const TIP_IMG = {"5":"spec/rendering-exterior.jpg"};  // image shown in the map tooltip
 const LOT_THUMB = {"5":"spec/rendering-exterior.jpg"};  // lots whose table photo is something other than images/lots/lot-N.jpg
 const LOT_PHOTOS = ["3","4","5","6","7","8","9","23"];
 /* ========================================================== */
