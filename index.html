@@ -286,6 +286,26 @@ footer .brandline i{color:var(--gold)}
   header.open .nav ul{display:flex}
   header.open{background:var(--navy)}
 }
+@media (max-width:700px){
+  .table-wrap{overflow:visible;border:0}
+  table{min-width:0}
+  thead{display:none}
+  tbody{display:grid;gap:12px}
+  tbody tr,tbody tr:nth-child(even){display:grid;grid-template-columns:118px 1fr;column-gap:16px;row-gap:4px;align-items:start;padding:14px;background:var(--parch);border:1px solid rgba(138,103,33,.22)}
+  tbody td{padding:0;border:0;font-size:15px}
+  td.photo-cell{grid-column:1;grid-row:1/span 5;width:auto;padding:0}
+  td.photo-cell .lot-thumb{width:118px;height:88px}
+  td.lotno{grid-column:2;font:600 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dk)}
+  td.lotno:before{content:"Lot "}
+  td.loc-cell{grid-column:2;font-size:16px;line-height:1.35}
+  td.loc-cell .tag-spec{margin:6px 0 0;display:inline-block}
+  td.loc-cell .note{font-size:13px;line-height:1.4}
+  td.acres,td.price{grid-column:2;display:inline}
+  td.acres:after{content:" acres";color:var(--muted)}
+  td.acres{font-size:13px;color:var(--muted)}
+  td.price{font-size:16px}
+  td.status-cell{grid-column:2}
+}
 @media (max-width:560px){
   .section{padding:72px 0}
   .wrap{padding:0 16px}
@@ -637,9 +657,9 @@ function renderTable(lots){
     const sc=statusClass(l.status);
     const ph = LOT_PHOTOS.includes(String(l.lot)) ? `<button class="lot-thumb" data-lot-photo="${esc(l.lot)}" aria-label="View photo of Lot ${esc(l.lot)}"><img src="images/${LOT_THUMB[l.lot]||`lots/lot-${esc(l.lot)}.jpg`}" alt="" loading="lazy"></button>` : "";
     return `<tr id="row-lot-${esc(l.lot)}"><td class="lotno">${esc(l.lot)}</td><td class="photo-cell">${ph}</td>
-      <td>${esc(l.street)}${sc==="spec"?` <span class="tag-spec">Spec Home</span>`:""}${l.notes?`<span class="note">${esc(l.notes)}</span>`:""}</td>
-      <td>${esc(l.acres)}</td><td class="price">${sc==="sold"?"&mdash;":money(l.price)}</td>
-      <td><span class="pill ${sc==="spec"?"available":sc}">${sc==="spec"?"Available":esc(l.status)}</span></td></tr>`;}).join("");
+      <td class="loc-cell">${esc(l.street)}${sc==="spec"?` <span class="tag-spec">Spec Home</span>`:""}${l.notes?`<span class="note">${esc(l.notes)}</span>`:""}</td>
+      <td class="acres">${esc(l.acres)}</td><td class="price">${sc==="sold"?"&mdash;":money(l.price)}</td>
+      <td class="status-cell"><span class="pill ${sc==="spec"?"available":sc}">${sc==="spec"?"Available":esc(l.status)}</span></td></tr>`;}).join("");
   const lotList=lots.filter(l=>LOT_PHOTOS.includes(String(l.lot))).map(l=>({lot:String(l.lot),src:`images/${LOT_THUMB[l.lot]||`lots/lot-${l.lot}.jpg`}`,cap:`${l.street} · Lot ${l.lot} · ${l.acres} acres${statusClass(l.status)==="spec"?" (spec home, exterior rendering)":" (approximate boundary)"}`}));
   document.querySelectorAll("[data-lot-photo]").forEach(b=>b.addEventListener("click",()=>openLightbox(lotList, lotList.findIndex(x=>x.lot===b.dataset.lotPhoto))));
   const avail=lots.filter(l=>["available","spec"].includes(statusClass(l.status))).length;
