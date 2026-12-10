@@ -118,6 +118,7 @@ footer .logo-jma{width:170px}footer .logo-lsir{width:210px}
 .legend{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:var(--navy);font:600 10px var(--sans);letter-spacing:.2em;text-transform:uppercase}
 .legend i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:1px solid rgba(0,35,73,.35)}
 .map-tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;padding:10px 14px;font:500 13px/1.4 var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .15s;z-index:60}
+.map-tip.has-img{display:flex;gap:14px;align-items:center;padding:10px 16px 10px 10px}.map-tip img{width:120px;height:84px;object-fit:cover;display:block;flex:none}
 .map-tip b{font-family:var(--serif);font-weight:400;font-size:17px;display:block}
 /* status fills applied to the lot map's lot-N shapes */
 .map-frame{padding:0;background:#e6e1d4;overflow:hidden}
@@ -222,9 +223,9 @@ td.price{font-weight:600;color:var(--navy);white-space:nowrap}
 .thumbs img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .thumbs button:hover img{transform:scale(1.05)}
 td.photo-cell{width:96px;padding:12px 16px}
-.lot-thumb{all:unset;cursor:zoom-in;display:block;width:84px;aspect-ratio:3/2;overflow:hidden;background:#d9d6cd}
+.lot-thumb{all:unset;cursor:zoom-in;display:block;position:relative;width:84px;height:56px;overflow:hidden;background:#d9d6cd}
 .lot-thumb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.lot-thumb img{width:100%;height:100%;object-fit:cover}
+.lot-thumb img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover}
 
 /* Location */
 .loc{display:grid;grid-template-columns:1.2fr 1fr;gap:0;background:var(--parch-dk);color:var(--ink)}
@@ -576,13 +577,15 @@ const SPEC_PROGRESS = [
   ["spec/progress-10.jpg","Aerial view, November 2026"]
 ];
 // 5) Lot photos in /images/lots, named lot-<number>.jpg (lot outlined on a drone photo)
+const TIP_IMG = {"5":"spec/rendering-01.jpg"};  // image shown in the map tooltip
+const LOT_THUMB = {"5":"spec/rendering-exterior.jpg"};  // lots whose table photo is something other than images/lots/lot-N.jpg
 const LOT_PHOTOS = ["3","4","5","6","7","8","9","23"];
 /* ========================================================== */
 
 // Built-in fallback (used if the sheet is blank or unreachable). Availability per Abby/Luke 11/20/2026; prices and addresses per Brokerage Engine 12/9/2026.
 // Every parcel on the site map (from the developer's map, Dec 2026). Lots listed in DEFAULT_LOTS (or the sheet) override these.
 const MAP_INFO = {
-  "1":{status:"Not Yet Released"}, "2":{status:"Sold",name:"Penelope"}, "5":{name:"The Erika"}, "6":{name:"Jacobean Tudor"},
+  "1":{status:"Not Yet Released"}, "2":{status:"Sold",name:"Penelope"}, "5":{name:"The Erika"},
   "10":{status:"Sold"}, "11":{status:"Sold"}, "12":{status:"Sold",name:"Ch\u00e2teau de Lumi\u00e8re"}, "13":{status:"Sold"},
   "14":{status:"Not Yet Released"}, "15":{status:"Not Yet Released"}, "16":{status:"Not Yet Released"}, "17":{status:"Not Yet Released"},
   "18":{status:"Not Yet Released"}, "19":{status:"Not Yet Released"}, "20":{status:"Not Yet Released"}, "21":{status:"Not Yet Released"}, "22":{status:"Not Yet Released"},
@@ -632,13 +635,13 @@ async function loadLots(){
 function renderTable(lots){
   $("#lot-rows").innerHTML = lots.map(l=>{
     const sc=statusClass(l.status);
-    const ph = LOT_PHOTOS.includes(String(l.lot)) ? `<button class="lot-thumb" data-lot-photo="${esc(l.lot)}" aria-label="View photo of Lot ${esc(l.lot)}"><img src="images/lots/lot-${esc(l.lot)}.jpg" alt="" loading="lazy"></button>` : "";
+    const ph = LOT_PHOTOS.includes(String(l.lot)) ? `<button class="lot-thumb" data-lot-photo="${esc(l.lot)}" aria-label="View photo of Lot ${esc(l.lot)}"><img src="images/${LOT_THUMB[l.lot]||`lots/lot-${esc(l.lot)}.jpg`}" alt="" loading="lazy"></button>` : "";
     return `<tr id="row-lot-${esc(l.lot)}"><td class="lotno">${esc(l.lot)}</td><td class="photo-cell">${ph}</td>
       <td>${esc(l.street)}${sc==="spec"?` <span class="tag-spec">Spec Home</span>`:""}${l.notes?`<span class="note">${esc(l.notes)}</span>`:""}</td>
       <td>${esc(l.acres)}</td><td class="price">${sc==="sold"?"&mdash;":money(l.price)}</td>
       <td><span class="pill ${sc==="spec"?"available":sc}">${sc==="spec"?"Available":esc(l.status)}</span></td></tr>`;}).join("");
-  const lotList=lots.filter(l=>LOT_PHOTOS.includes(String(l.lot))).map(l=>({src:`images/lots/lot-${l.lot}.jpg`,cap:`${l.street} · Lot ${l.lot} · ${l.acres} acres${statusClass(l.status)==="spec"?" (spec home)":" (approximate boundary)"}`}));
-  document.querySelectorAll("[data-lot-photo]").forEach(b=>b.addEventListener("click",()=>openLightbox(lotList, lotList.findIndex(x=>x.src.endsWith(`lot-${b.dataset.lotPhoto}.jpg`)))));
+  const lotList=lots.filter(l=>LOT_PHOTOS.includes(String(l.lot))).map(l=>({lot:String(l.lot),src:`images/${LOT_THUMB[l.lot]||`lots/lot-${l.lot}.jpg`}`,cap:`${l.street} · Lot ${l.lot} · ${l.acres} acres${statusClass(l.status)==="spec"?" (spec home, exterior rendering)":" (approximate boundary)"}`}));
+  document.querySelectorAll("[data-lot-photo]").forEach(b=>b.addEventListener("click",()=>openLightbox(lotList, lotList.findIndex(x=>x.lot===b.dataset.lotPhoto))));
   const avail=lots.filter(l=>["available","spec"].includes(statusClass(l.status))).length;
   document.querySelectorAll("[data-count-available]").forEach(el=>el.textContent=avail);
   const sel=$("#f-int");
@@ -681,9 +684,9 @@ async function loadMap(lots){
     const nm=info.name?`<i style="display:block;font-family:var(--serif);font-size:15px;opacity:.85">${esc(info.name)}</i>`:"";
     el.setAttribute("tabindex","0"); el.setAttribute("role","button");
     el.setAttribute("aria-label",(outlot?"Outlot":"Lot "+id)+(info.name?", "+info.name:"")+", "+status);
-    const show=e=>{tip.innerHTML=`<b>${esc(title)}</b>${nm}${line}`;tip.style.opacity=1;
+    const timg=TIP_IMG[id];const show=e=>{tip.classList.toggle('has-img',!!timg);tip.innerHTML=(timg?`<img src="images/${timg}" alt=""><div>`:'')+`<b>${esc(title)}</b>${nm}${line}`+(timg?'</div>':'');tip.style.opacity=1;
       const r=el.getBoundingClientRect(), x=(e.clientX||r.left+r.width/2)+14, y=(e.clientY||r.top+r.height/2)+14;
-      tip.style.left=Math.min(x,innerWidth-300)+"px"; tip.style.top=Math.min(y,innerHeight-90)+"px";};
+      tip.style.left=Math.max(8,Math.min(x,innerWidth-tip.offsetWidth-12))+"px"; tip.style.top=Math.min(y,innerHeight-tip.offsetHeight-12)+"px";};
     el.addEventListener("mousemove",show); el.addEventListener("focus",show);
     el.addEventListener("mouseleave",()=>tip.style.opacity=0); el.addEventListener("blur",()=>tip.style.opacity=0);
     const go=e=>{ if(!l){show(e);return;} const row=$("#row-lot-"+CSS.escape(id)); if(!row) return; row.scrollIntoView({behavior:"smooth",block:"center"});
@@ -694,7 +697,7 @@ async function loadMap(lots){
   box.querySelectorAll('#lots .area').forEach(el=>{
     const [t,d]=AREAS[el.id.slice(5)]||["Open space",""];
     el.setAttribute("tabindex","0"); el.setAttribute("aria-label",t);
-    const show=e=>{tip.innerHTML=`<b>${t}</b>${d}`;tip.style.opacity=1;const r=el.getBoundingClientRect(),x=(e.clientX||r.left+r.width/2)+14,y=(e.clientY||r.top+r.height/2)+14;
+    const show=e=>{tip.classList.remove('has-img');tip.innerHTML=`<b>${t}</b>${d}`;tip.style.opacity=1;const r=el.getBoundingClientRect(),x=(e.clientX||r.left+r.width/2)+14,y=(e.clientY||r.top+r.height/2)+14;
       tip.style.left=Math.min(x,innerWidth-300)+"px";tip.style.top=Math.min(y,innerHeight-90)+"px";};
     el.addEventListener("mousemove",show);el.addEventListener("focus",show);el.addEventListener("click",show);
     el.addEventListener("mouseleave",()=>tip.style.opacity=0);el.addEventListener("blur",()=>tip.style.opacity=0);
