@@ -513,8 +513,8 @@ footer .brandline i{color:var(--gold)}
       <div class="eyebrow">Your Listing Team</div>
       <img class="logo-jma" src="images/brand/jma-logo-navy.svg" alt="Jon Mand &amp; Associates" width="220" height="90">
       <p>Locust Estates is marketed exclusively by Jon Mand &amp; Associates of Lenihan Sotheby's International Realty. Our team will help you find the right homesite and introduce you to the approved builder.</p>
-      <div class="agent"><img src="images/team/jon-mand.jpg" alt="Jon Mand" width="88" height="110" loading="lazy"><div><b>Jon Mand</b><span class="role">Broker, Jon Mand &amp; Associates</span><a href="tel:+15024172837">502.417.2837</a><a href="mailto:jmand@lsir.com">jmand@lsir.com</a></div></div>
-      <div class="agent"><img src="images/team/brandon-jones.jpg" alt="Brandon Jones" width="88" height="110" loading="lazy"><div><b>Brandon Jones</b><span class="role">Sales Associate</span><a href="tel:+15027180044">502.718.0044</a><a href="mailto:bjones@lsir.com">bjones@lsir.com</a></div></div>
+      <div class="agent"><img src="images/team/jon-mand.jpg" alt="Jon Mand" width="88" height="110" loading="lazy"><div><b>Jon Mand</b><span class="role">Broker, Jon Mand &amp; Associates</span><a href="tel:+15024172837">502.417.2837</a><a class="em" data-u="jmand" data-d="lsir.com">Email Jon</a></div></div>
+      <div class="agent"><img src="images/team/brandon-jones.jpg" alt="Brandon Jones" width="88" height="110" loading="lazy"><div><b>Brandon Jones</b><span class="role">Sales Associate</span><a href="tel:+15027180044">502.718.0044</a><a class="em" data-u="bjones" data-d="lsir.com">Email Brandon</a></div></div>
       <img class="logo-lsir" src="images/brand/lsir-navy.png" alt="Lenihan Sotheby's International Realty" width="200" height="36">
       <p style="margin:0;font-size:13px">Lenihan Sotheby's International Realty<br>3827 Shelbyville Road, Suite 201, Louisville, KY 40207</p>
     </div>
@@ -558,7 +558,7 @@ footer .brandline i{color:var(--gold)}
 // 1) Abby's Google Sheet: File > Share > Publish to web > (lots tab) > CSV. Paste the link here.
 //    Columns: Lot | Street | Acres | Price | Status | Notes   (Status: Available, Pending, Sold, Spec Home)
 const SHEET_CSV_URL = "";
-// 2) Formspree form ID (the part after formspree.io/f/). Inquiries go to Brandon (bjones@lsir.com).
+// 2) Formspree form ID (the part after formspree.io/f/). Inquiries go to the JMA leads inbox.
 const FORMSPREE_ID = "xnpvjdbk";
 // 3) Gallery photos in /images/gallery (file name, caption)
 const GALLERY = [
@@ -782,6 +782,9 @@ function form(){
     btn.disabled=false; btn.textContent="Send Inquiry";
   });
 }
+
+// Assemble email links at load so scrapers reading the HTML don't see addresses
+document.querySelectorAll("a.em").forEach(a=>{const e=a.dataset.u+"@"+a.dataset.d;a.href="mailto:"+e;a.textContent=e;});
 
 // Header, menu, reveal
 const hdr=$("header"); const onScroll=()=>hdr.classList.toggle("solid",scrollY>40); addEventListener("scroll",onScroll,{passive:true}); onScroll();
