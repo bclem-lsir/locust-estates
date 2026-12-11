@@ -513,8 +513,8 @@ footer .brandline i{color:var(--gold)}
       <div class="eyebrow">Your Listing Team</div>
       <img class="logo-jma" src="images/brand/jma-logo-navy.svg" alt="Jon Mand &amp; Associates" width="220" height="90">
       <p>Locust Estates is marketed exclusively by Jon Mand &amp; Associates of Lenihan Sotheby's International Realty. Our team will help you find the right homesite and introduce you to the approved builder.</p>
-      <div class="agent"><img src="images/team/jon-mand.jpg" alt="Jon Mand" width="88" height="110" loading="lazy"><div><b>Jon Mand</b><span class="role">Broker, Jon Mand &amp; Associates</span><a href="tel:+15024172837">502.417.2837</a><a class="em" data-u="jmand" data-d="lsir.com">Email Jon</a></div></div>
-      <div class="agent"><img src="images/team/brandon-jones.jpg" alt="Brandon Jones" width="88" height="110" loading="lazy"><div><b>Brandon Jones</b><span class="role">Sales Associate</span><a href="tel:+15027180044">502.718.0044</a><a class="em" data-u="bjones" data-d="lsir.com">Email Brandon</a></div></div>
+      <div class="agent"><img src="images/team/jon-mand.jpg" alt="Jon Mand" width="88" height="110" loading="lazy"><div><b>Jon Mand</b><span class="role">Broker, Jon Mand &amp; Associates</span><a class="ph" data-p="2837|417|502">Call Jon</a><a class="em" data-u="jmand" data-d="lsir.com">Email Jon</a></div></div>
+      <div class="agent"><img src="images/team/brandon-jones.jpg" alt="Brandon Jones" width="88" height="110" loading="lazy"><div><b>Brandon Jones</b><span class="role">Sales Associate</span><a class="ph" data-p="0044|718|502">Call Brandon</a><a class="em" data-u="bjones" data-d="lsir.com">Email Brandon</a></div></div>
       <img class="logo-lsir" src="images/brand/lsir-navy.png" alt="Lenihan Sotheby's International Realty" width="200" height="36">
       <p style="margin:0;font-size:13px">Lenihan Sotheby's International Realty<br>3827 Shelbyville Road, Suite 201, Louisville, KY 40207</p>
     </div>
@@ -772,17 +772,19 @@ function form(){
   f.addEventListener("submit",async e=>{
     e.preventDefault();
     if(!f.name.value.trim()||!f.email.checkValidity()||!f.email.value){msg.style.color="#9b2c2c";msg.textContent="Please add your name and a valid email.";return;}
-    if(!FORMSPREE_ID){msg.style.color="#9b2c2c";msg.textContent="The inquiry form isn't connected yet. Please call Brandon Jones at 502.718.0044.";return;}
+    if(!FORMSPREE_ID){msg.style.color="#9b2c2c";msg.textContent="The inquiry form isn't connected yet. Please call Brandon Jones at "+BJ_PH+".";return;}
     const btn=$("button[type=submit]",f); btn.disabled=true; btn.textContent="Sending…";
     try{
       const res=await fetch("https://formspree.io/f/"+FORMSPREE_ID,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});
       if(!res.ok) throw 0;
       f.reset(); msg.style.color="var(--navy)"; msg.textContent="Thank you. A member of our team will be in touch shortly.";
-    }catch(err){ msg.style.color="#9b2c2c"; msg.textContent="Something went wrong. Please call Brandon Jones at 502.718.0044."; }
+    }catch(err){ msg.style.color="#9b2c2c"; msg.textContent="Something went wrong. Please call Brandon Jones at "+BJ_PH+"."; }
     btn.disabled=false; btn.textContent="Send Inquiry";
   });
 }
 
+const BJ_PH=["502","718","0044"].join(".");
+document.querySelectorAll("a.ph").forEach(a=>{const [c,b,x]=a.dataset.p.split("|");a.href="tel:+1"+x+b+c;a.textContent=[x,b,c].join(".");});
 // Assemble email links at load so scrapers reading the HTML don't see addresses
 document.querySelectorAll("a.em").forEach(a=>{const e=a.dataset.u+"@"+a.dataset.d;a.href="mailto:"+e;a.textContent=e;});
 
